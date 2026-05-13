@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reusable Pricing Card</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.pricing-container {
+  width: 100%;
+  max-width: 350px;
+}
+
+.pricing-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  padding: 24px;
+  text-align: center;
+}
+
+.pricing-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.pricing-price {
+  font-size: 20px;
+  color: green;
+  margin-bottom: 20px;
+}
+
+.features {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+.features li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.features li:last-child {
+  border-bottom: none;
+}
+
+.btn {
+  width: 100%;
+  background: blue;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-size: 16px;
+}
+
+.btn:hover {
+  background: darkblue;
+}
+
+@media (max-width: 480px) {
+  .pricing-card {
+    padding: 18px;
+  }
+
+  .pricing-title {
+    font-size: 20px;
+  }
+
+  .pricing-price {
+    font-size: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+function Card(title, price, features) {
+  return `
+    <section class="pricing-container">
+      <article class="pricing-card">
+        <h2 class="pricing-title">${title}</h2>
+        <p class="pricing-price">${price}</p>
+
+        <ul class="features">
+          ${features.map(feature => `<li>${feature}</li>`).join("")}
+        </ul>
+
+        <button class="btn">Start Trial</button>
+      </article>
+    </section>
+  `;
+}
+
+document.getElementById("app").innerHTML = Card(
+  "Basic Plan",
+  "$9.99 / month",
+  [
+    "1 GB Storage",
+    "Basic Support",
+    "All Core Features"
+  ]
+);
+</script>
+<!-- Refactor and fix this pricing card component.
+
+Tasks:
+
+1. Fix all HTML and CSS bugs.
+2. Make the button fully responsive and clickable.
+3. Correct invalid HTML tags and CSS typos.
+4. Improve spacing, alignment, and layout consistency.
+5. Use semantic and clean HTML structure.
+6. Refactor the pricing card into a reusable component structure using JavaScript functions like Card(title, price, features).
+7. Make the design mobile responsive.
+8. Keep the design modern and simple.
+9. Return the complete working HTML, CSS, and JavaScript in one file.
+ -->
+
+</body>
+</html>
